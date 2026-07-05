@@ -1,0 +1,467 @@
+/* =====================================================
+   STYLES GLOBAUX
+===================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* pour que padding/border ne cassent pas les largeurs */
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  color: #23321b;
+  background: linear-gradient(180deg, #ffffff 0%, #f4f9f0 40%, #eaf3e2 100%);
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: 'Fraunces', serif; /* police à empattement pour les titres, plus chaleureuse */
+  color: #1f4d2c;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+section {
+  padding: 60px 20px;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* =====================================================
+   LIVRABLE 01 — BARRE DE NAVIGATION STICKY (Flexbox)
+===================================================== */
+
+.nav-sticky {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  background: linear-gradient(90deg, #1f4d2c 0%, #2d6b3f 100%);
+  padding: 18px 30px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15); /* légère ombre pour détacher la barre du contenu */
+
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  color: #ffffff;
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  color: #eaf3e2;
+  font-size: 15px;
+  font-weight: 500;
+  padding-bottom: 3px;
+  border-bottom: 2px solid transparent; /* invisible par défaut, visible au survol */
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: #ffffff;
+  border-bottom-color: #7bc47f;
+}
+
+/* =====================================================
+   LIVRABLE 05 — HERO SECTION (Flexbox + superposition)
+===================================================== */
+
+.hero {
+  height: 420px;
+  background-size: cover;       /* la photo remplit toute la section */
+  background-position: center;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 40, 20, 0.35) 0%, rgba(15, 40, 20, 0.65) 100%);
+}
+
+.hero-overlay {
+  position: relative;
+  padding: 40px 50px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.hero-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 13px;
+  color: #a3e0a8;
+  font-weight: 600;
+}
+
+.hero-overlay h1 {
+  color: #ffffff;
+  font-size: 38px;
+}
+
+.hero-overlay p {
+  color: #f0f7ea;
+  max-width: 420px;
+  font-size: 15px;
+}
+
+.btn-cta {
+  background: linear-gradient(90deg, #2d6b3f 0%, #4f9e5a 100%);
+  color: #ffffff;
+  padding: 12px 28px;
+  border-radius: 30px; /* bouton arrondi, plus doux */
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(45, 107, 63, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(45, 107, 63, 0.55);
+}
+
+/* =====================================================
+   LIVRABLE 02 — HOLY GRAIL LAYOUT (Grid, 5 zones)
+===================================================== */
+
+/* =====================================================
+   LIVRABLE 02 — HOLY GRAIL LAYOUT (Grid, 5 zones)
+===================================================== */
+
+.holy-grail {
+  display: grid;
+
+  grid-template-areas:
+    "header header header"
+    "nav    main   aside"
+    "footer footer footer";
+
+  grid-template-columns: 1fr 2fr 1fr;
+  grid-template-rows: auto auto auto;
+  gap: 25px;
+
+  max-width: 1000px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(31, 77, 44, 0.08);
+  padding: 30px;
+  border: 1px solid #e3efdc;
+}
+
+.hg-header {
+  grid-area: header;
+  text-align: center;
+}
+
+.hg-header h2::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, #2d6b3f, #7bc47f);
+  border-radius: 2px;
+  margin: 12px auto 0;
+}
+
+.hg-nav {
+  grid-area: nav;
+  background: linear-gradient(160deg, #eef6e8 0%, #dcefd2 100%);
+  border-radius: 8px;
+  padding: 24px 20px;
+}
+
+.hg-nav ul {
+  display: flex;
+  flex-direction: column;
+}
+
+.hg-nav li {
+  border-bottom: 1px solid rgba(45, 107, 63, 0.15);
+}
+
+.hg-nav li:last-child {
+  border-bottom: none;
+}
+
+.hg-nav a {
+  display: block;
+  padding: 12px 4px;
+  font-weight: 500;
+  position: relative;
+  padding-left: 16px;
+  transition: color 0.2s ease, padding-left 0.2s ease;
+}
+
+.hg-nav a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4f9e5a;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.hg-nav a:hover {
+  color: #2d6b3f;
+  padding-left: 20px;
+}
+
+.hg-nav a:hover::before {
+  opacity: 1;
+}
+
+.hg-main {
+  grid-area: main;
+}
+
+.hg-photo {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 18px;
+  box-shadow: 0 6px 16px rgba(31, 77, 44, 0.15);
+}
+
+.hg-main p {
+  color: #3d4a37;
+  font-size: 15px;
+}
+
+.hg-aside {
+  grid-area: aside;
+  background: linear-gradient(160deg, #eef6e8 0%, #dcefd2 100%);
+  border-radius: 8px;
+  padding: 24px 20px;
+}
+
+.hg-aside h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 18px;
+}
+
+.hg-aside h3::before {
+  content: "🕒";
+  font-size: 16px;
+}
+
+.hg-aside p {
+  font-size: 14px;
+  color: #3d4a37;
+  padding: 6px 0;
+}
+
+.hg-footer {
+  grid-area: footer;
+  text-align: center;
+  font-size: 14px;
+  color: #6d7a68;
+  padding-top: 20px;
+  border-top: 1px solid #e3efdc;
+  font-style: italic;
+}
+
+/* =====================================================
+   LIVRABLE 03 — BENTO GALLERY (Grid asymétrique)
+===================================================== */
+
+.bento h2 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.bento-grid {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 160px;
+  grid-auto-flow: dense;   /* comble automatiquement les trous restants */
+  gap: 14px;
+}
+
+.bento-item {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;        /* pour que l'image ne dépasse pas des coins arrondis */
+  box-shadow: 0 4px 14px rgba(31, 77, 44, 0.15);
+}
+
+.bento-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease; /* petit zoom au survol */
+}
+
+.bento-item:hover img {
+  transform: scale(1.06);
+}
+
+.bento-item figcaption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(15, 40, 20, 0.8), transparent);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 20px 12px 10px;
+}
+
+.bento-large {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.bento-wide {
+  grid-column: span 2;
+}
+
+/* =====================================================
+   LIVRABLE 04 — CARD DECK (Flexbox adaptatif)
+===================================================== */
+
+.card-deck h2 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+}
+
+.card {
+  position: relative;
+  background: linear-gradient(160deg, #ffffff 0%, #f3faee 100%);
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(31, 77, 44, 0.1);
+  padding: 30px 24px;
+
+  width: 230px;
+  flex-grow: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 24px rgba(31, 77, 44, 0.2);
+}
+
+.card-highlight {
+  border: 2px solid #4f9e5a;
+  background: linear-gradient(160deg, #ffffff 0%, #e9f6e5 100%);
+}
+
+.badge {
+  position: absolute;
+  top: -12px;
+  background: linear-gradient(90deg, #2d6b3f 0%, #4f9e5a 100%);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 14px;
+  border-radius: 20px;
+}
+
+.price {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1f4d2c;
+}
+
+/* =====================================================
+   LIVRABLE 06 — SECTION CONTACT
+===================================================== */
+
+.contact-section {
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.contact-section h2 {
+  margin-bottom: 16px;
+}
+
+.contact-section p {
+  margin-bottom: 8px;
+  color: #3d4a37;
+}
+
+.contact-card {
+  margin-top: 24px;
+  background: linear-gradient(160deg, #ffffff 0%, #f3faee 100%);
+  border: 1px solid #dcefd2;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 6px 18px rgba(31, 77, 44, 0.08);
+  display: inline-flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.site-footer {
+  background: linear-gradient(90deg, #1f4d2c 0%, #2d6b3f 100%);
+  color: #eaf3e2;
+  text-align: center;
+  padding: 24px;
+  font-size: 14px;
+}
